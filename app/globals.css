@@ -9,6 +9,14 @@
   --accent: #c9c2b3; /* warm stone/bone accent */
   --radius: 2px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Spacing scale — use these for consistent section padding */
+  --space-section-sm: 6rem;   /* py-24 */
+  --space-section-md: 9rem;   /* py-36 */
+  --space-section-lg: 14rem;  /* py-56 */
+
+  /* Horizontal container padding */
+  --container-px: clamp(1.5rem, 5vw, 6rem);
 }
 
 @theme {
@@ -43,23 +51,23 @@ html, body {
   min-height: 100%;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar — refined to near-invisible 3px */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 3px;
+  height: 3px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--fg-muted);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* Selection styling */
@@ -109,30 +117,42 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* Custom text tracking */
+/* ─── Typography Utilities ──────────────────────────────────────────────── */
+
+/* Eyebrow label — section category marker */
 .eyebrow {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;  /* 11px */
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   color: var(--fg-muted);
 }
 
+/* Section number label — (01), (02) etc. */
+.section-label {
+  font-family: var(--font-fraunces), serif;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+/* Hero headline — massive display text */
 .hero-headline {
   font-family: var(--font-fraunces), serif;
   font-size: clamp(3rem, 9vw, 8rem);
-  line-height: 0.95;
+  line-height: 0.92;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
+/* Section headline — major section titles */
 .section-headline {
   font-family: var(--font-fraunces), serif;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.05;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 /* Premium hairline dividing lines */
@@ -147,6 +167,51 @@ html.lenis, html.lenis body {
   pointer-events: none;
   mix-blend-mode: difference;
   z-index: 9999;
+}
+
+/* ─── Global Button Pill System ─────────────────────────────────────────── */
+
+/* Primary pill — light fill */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--accent);
+  color: var(--bg);
+  padding: 0.625rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition: opacity 0.2s var(--ease);
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+/* Secondary pill — outline */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 0.625rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Accessibility features */

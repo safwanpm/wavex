@@ -121,33 +121,28 @@ export default function Hero() {
     return (
       <section className="relative w-full h-screen bg-[#131313] flex flex-col justify-between overflow-hidden px-6 py-8">
         {/* Ambient Gradient Background */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_#2f251c_0%,_#131313_100%)] opacity-80" />
-        
-        {/* Floating Lines background decoration */}
-        <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none z-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <ellipse cx="50" cy="50" rx="45" ry="45" fill="none" stroke="var(--line)" strokeWidth="0.15" />
-          <ellipse cx="50" cy="50" rx="35" ry="35" fill="none" stroke="var(--line)" strokeWidth="0.15" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_#2f251c_0%,_#131313_100%)] opacity-75" />
+
+        {/* Concentric SVG rings */}
+        <svg className="absolute inset-0 w-full h-full opacity-15 pointer-events-none z-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <ellipse cx="50" cy="50" rx="45" ry="45" fill="none" stroke="var(--line)" strokeWidth="0.12" />
+          <ellipse cx="50" cy="50" rx="32" ry="32" fill="none" stroke="var(--line)" strokeWidth="0.12" />
         </svg>
 
-        {/* Dynamic Static Header */}
+        {/* Top Bar */}
         <div className="flex justify-between items-center z-10 w-full">
           <div>
-            <span className="font-serif text-xl font-normal text-fg leading-none tracking-tight block">The</span>
-            <span className="font-serif text-xl font-normal text-fg leading-none tracking-tight block">Obsidian</span>
-            <span className="font-serif text-xl font-normal text-fg leading-none tracking-tight block">Assembly</span>
-            <span className="text-[8px] uppercase tracking-widest text-fg-muted font-sans font-light mt-1 block">Imagine Possible</span>
-          </div>
-          
-          <div className="flex space-x-2">
-            <span className="px-4 py-1.5 rounded-full border border-line text-[9px] uppercase tracking-widest text-fg-muted bg-[#1a1a1a]/40 backdrop-blur-sm">Places</span>
-            <span className="px-4 py-1.5 rounded-full border border-line text-[9px] uppercase tracking-widest text-fg-muted bg-[#1a1a1a]/40 backdrop-blur-sm">Objects</span>
+            <span className="font-serif text-lg font-normal text-fg leading-none tracking-tight block">The</span>
+            <span className="font-serif text-lg font-normal text-fg leading-none tracking-tight block">Obsidian</span>
+            <span className="font-serif text-lg font-normal text-fg leading-none tracking-tight block">Assembly</span>
+            <span className="text-[8px] uppercase tracking-[0.2em] text-fg-muted font-sans font-light mt-1.5 block">Imagine Possible</span>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <button className="hidden sm:inline-block px-5 py-2.5 bg-[#eae2d5] text-[#131313] text-[10px] uppercase tracking-widest font-sans font-bold rounded-full">
+          <div className="flex items-center gap-2">
+            <button className="hidden sm:inline-block px-5 py-2.5 bg-[#eae2d5] text-[#131313] text-[10px] uppercase tracking-[0.18em] font-sans font-bold rounded-full">
               Send Request
             </button>
-            <button onClick={handleScrollToMenu} className="px-5 py-2.5 border border-line text-[10px] uppercase tracking-widest font-sans font-bold rounded-full hover:bg-[#eae2d5] hover:text-[#131313] transition-all">
+            <button onClick={handleScrollToMenu} className="px-5 py-2.5 border border-white/10 text-[10px] uppercase tracking-[0.18em] font-sans font-medium rounded-full hover:bg-[#eae2d5]/10 transition-all">
               Menu
             </button>
           </div>
@@ -155,15 +150,8 @@ export default function Hero() {
 
         {/* Central Layout */}
         <div className="relative flex-1 flex flex-col justify-center items-center z-10 w-full">
-          {/* Main Title Background */}
-          <div className="text-center font-serif leading-none tracking-tighter text-fg flex flex-col items-center">
-            <span className="text-[12vw] font-normal leading-[0.9] select-none">Nothing</span>
-            <span className="text-[12vw] font-normal leading-[0.9] translate-x-12 select-none">Shown</span>
-            <span className="text-[12vw] font-normal leading-[0.9] -translate-x-12 select-none z-10">First</span>
-          </div>
-
-          {/* Fallback Static central obsidian stone */}
-          <div className="absolute w-[220px] h-[220px] z-0 pointer-events-none opacity-90">
+          {/* Fallback Static obsidian stone — behind the title */}
+          <div className="absolute w-[200px] h-[200px] z-0 pointer-events-none opacity-80">
             <Image
               src="/obsidian_rock.png"
               alt="Central obsidian rock"
@@ -171,13 +159,20 @@ export default function Hero() {
               className="object-contain"
             />
           </div>
+
+          {/* Main Title */}
+          <div className="text-center font-serif leading-none tracking-tighter text-fg flex flex-col items-center z-10">
+            <span className="text-[13vw] font-normal leading-[0.88] select-none">Nothing</span>
+            <span className="text-[13vw] font-normal leading-[0.88] translate-x-10 select-none">Shown</span>
+            <span className="text-[13vw] font-normal leading-[0.88] -translate-x-10 select-none">First</span>
+          </div>
         </div>
 
-        {/* Info Labels */}
-        <div className="flex justify-between items-end z-10 w-full text-[10px] text-fg-muted uppercase tracking-wider">
-          <span>A Private Assembly for Makers</span>
-          <span className="font-serif italic capitalize text-center">Commitment Precedes Entry /</span>
-          <span>Coordinates Withheld</span>
+        {/* Bottom Info Bar */}
+        <div className="flex justify-between items-end z-10 w-full">
+          <span className="text-[9px] text-fg-muted uppercase tracking-[0.2em] font-sans">A Private Assembly for Makers</span>
+          <span className="font-serif italic text-[10px] text-accent/70 text-center">Commitment Precedes Entry /</span>
+          <span className="text-[9px] text-fg-muted uppercase tracking-[0.2em] font-sans">Coordinates Withheld</span>
         </div>
       </section>
     );
@@ -213,21 +208,21 @@ export default function Hero() {
         </svg>
 
         {/* 2. Storytelling Texts (Fade in and out step-by-step) */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 px-6">
-          <div ref={text1Ref} className="absolute text-center max-w-[30ch]">
-            <p className="font-serif italic text-2xl md:text-3xl text-accent font-light leading-relaxed">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 px-8 md:px-16">
+          <div ref={text1Ref} className="absolute text-center max-w-[38ch]">
+            <p className="font-serif italic text-2xl md:text-[2rem] lg:text-[2.25rem] text-accent font-light leading-[1.55]">
               "In the quiet space between design and execution..."
             </p>
           </div>
 
-          <div ref={text2Ref} className="absolute text-center max-w-[30ch]">
-            <p className="font-serif italic text-2xl md:text-3xl text-accent font-light leading-relaxed">
+          <div ref={text2Ref} className="absolute text-center max-w-[38ch]">
+            <p className="font-serif italic text-2xl md:text-[2rem] lg:text-[2.25rem] text-accent font-light leading-[1.55]">
               "...whitespace, shape, and raw alignment define the architecture."
             </p>
           </div>
 
-          <div ref={text3Ref} className="absolute text-center max-w-[30ch]">
-            <p className="font-serif italic text-2xl md:text-3xl text-accent font-light leading-relaxed">
+          <div ref={text3Ref} className="absolute text-center max-w-[38ch]">
+            <p className="font-serif italic text-2xl md:text-[2rem] lg:text-[2.25rem] text-accent font-light leading-[1.55]">
               "WaveX Studio. Systems built to move."
             </p>
           </div>
@@ -249,7 +244,7 @@ export default function Hero() {
         </div>
 
         {/* 4. Complete Aligned Hero UI Overlay (Fades in at final scroll stage) */}
-        <div ref={heroUiRef} className="absolute inset-0 w-full h-full flex flex-col justify-between p-6 md:p-12 pointer-events-none z-20 opacity-0 select-none">
+        <div ref={heroUiRef} className="absolute inset-0 w-full h-full flex flex-col justify-between p-6 md:p-14 pointer-events-none z-20 opacity-0 select-none">
           
           {/* Top Bar Layout */}
           <div className="flex justify-between items-start w-full pointer-events-auto">
@@ -331,9 +326,9 @@ export default function Hero() {
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
-            <div className="flex justify-between items-center text-[10px] text-fg-muted font-serif px-1 mt-2">
-              <span>P.</span>
-              <span className="text-[8px] font-sans uppercase tracking-widest">Snowy Courtyard</span>
+            <div className="flex justify-between items-center px-1 mt-2">
+              <span className="font-serif text-[10px] text-fg-muted">P.</span>
+              <span className="text-[9px] font-sans uppercase tracking-[0.18em] text-fg-muted/70">Snowy Courtyard</span>
             </div>
           </div>
 
@@ -351,20 +346,16 @@ export default function Hero() {
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
-            <div className="flex justify-between items-center text-[10px] text-fg-muted font-serif px-1 mt-2">
-              <span>I.</span>
-              <span className="text-[8px] font-sans uppercase tracking-widest">Ambient View</span>
+            <div className="flex justify-between items-center px-1 mt-2">
+              <span className="font-serif text-[10px] text-fg-muted">I.</span>
+              <span className="text-[9px] font-sans uppercase tracking-[0.18em] text-fg-muted/70">Ambient View</span>
             </div>
           </div>
 
           {/* Bottom coordinates bar */}
-          <div className="flex flex-col sm:flex-row justify-between items-center w-full text-[9px] text-fg-muted uppercase tracking-[0.2em] font-sans font-medium px-4">
-            <span className="mb-2 sm:mb-0">A Private Assembly for Makers</span>
-            
-            <div className="mb-2 sm:mb-0 flex flex-col items-center">
-              <span className="font-serif italic capitalize text-xs text-accent">Commitment Precedes Entry /</span>
-            </div>
-            
+          <div className="flex flex-col sm:flex-row justify-between items-end w-full text-[9px] text-fg-muted uppercase tracking-[0.2em] font-sans font-medium">
+            <span>A Private Assembly for Makers</span>
+            <span className="font-serif italic capitalize text-[10px] text-accent/80 not-uppercase normal-case tracking-normal">Commitment Precedes Entry /</span>
             <span>Coordinates Withheld</span>
           </div>
 

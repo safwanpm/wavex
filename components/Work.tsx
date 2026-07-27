@@ -166,23 +166,23 @@ export default function Work() {
   // Fallback layout for mobile and tablet screens
   if (bypassAnimation) {
     return (
-      <section id="work" className="w-full py-20 px-6 bg-[#131313]">
+      <section id="work" className="w-full py-36 px-6 md:px-16 bg-[#131313]">
         <div className="max-w-7xl mx-auto">
-          <SectionReveal direction="up" className="mb-12">
-            <p className="eyebrow mb-2">Selected Work</p>
+          <SectionReveal direction="up" className="mb-16">
+            <p className="eyebrow mb-3">Selected Work</p>
             <h2 className="section-headline text-[#ededed]">Digital Artifacts.</h2>
           </SectionReveal>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {projects.map((project) => (
-              <div key={project.num} className="border border-line rounded-[2px] p-4 bg-[#1a1a1a]/50 flex flex-col justify-between h-[380px]">
-                <div className="relative w-full h-[65%] rounded-[1px] overflow-hidden" style={{ background: project.bg }}>
+              <div key={project.num} className="border border-line rounded-[2px] p-4 bg-[#0f0f0f] flex flex-col justify-between min-h-[340px]">
+                <div className="relative w-full flex-1 min-h-[220px] rounded-[1px] overflow-hidden" style={{ background: project.bg }}>
                   {project.artwork}
                 </div>
-                <div className="mt-4">
-                  <span className="text-[10px] text-accent font-serif">({project.num}) {project.label}</span>
-                  <h3 className="font-serif text-xl text-fg mt-1">{project.title}</h3>
-                  <p className="text-xs text-fg-muted mt-1 leading-relaxed">{project.desc}</p>
+                <div className="mt-5">
+                  <span className="section-label block mb-1">({project.num}) {project.label}</span>
+                  <h3 className="font-serif text-xl text-fg mt-1 tracking-tight">{project.title}</h3>
+                  <p className="text-[0.875rem] text-fg-muted mt-2 leading-[1.75]">{project.desc}</p>
                 </div>
               </div>
             ))}
@@ -212,13 +212,13 @@ export default function Work() {
               ========================================== */}
 
           {/* Card 1 (Top Left) */}
-          <div 
+          <div
             ref={cardTLRef}
             style={{ background: projects[(activeIndex + 1) % projects.length].bg }}
             className="absolute left-[4vw] top-[10vh] w-[18vw] h-[26vw] border border-line rounded-[2px] overflow-hidden opacity-75 shadow-lg select-none pointer-events-none"
           >
             {projects[(activeIndex + 1) % projects.length].artwork}
-            <div className="absolute bottom-3 left-3 text-[9px] text-fg-muted font-serif">
+            <div className="absolute bottom-3 left-3 text-[9px] text-fg-muted font-serif tracking-[0.12em]">
               ({projects[(activeIndex + 1) % projects.length].num}) {projects[(activeIndex + 1) % projects.length].label}
             </div>
           </div>
@@ -332,13 +332,13 @@ export default function Work() {
               {activeIndex + 1} / {projects.length}
             </div>
 
-            {/* Main overlay title, visible on full bleed */}
-            <div className="absolute inset-x-6 top-6 flex justify-between items-start pointer-events-none z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            {/* Main overlay title — always visible at 60% opacity, full on hover */}
+            <div className="absolute inset-x-6 top-6 flex justify-between items-start pointer-events-none z-30 transition-opacity duration-500">
               <div className="max-w-[35ch]">
-                <span className="text-[10px] uppercase tracking-widest text-accent font-semibold block mb-1">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-accent/60 group-hover:text-accent font-semibold block mb-1.5 transition-colors duration-400">
                   ({projects[activeIndex].num}) {projects[activeIndex].title}
                 </span>
-                <p className="text-xs text-fg-muted leading-relaxed font-sans">{projects[activeIndex].desc}</p>
+                <p className="text-[11px] text-fg-muted/50 group-hover:text-fg-muted leading-relaxed font-sans transition-colors duration-400">{projects[activeIndex].desc}</p>
               </div>
             </div>
 

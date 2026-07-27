@@ -8,34 +8,32 @@ export default function Intro() {
   const line1 = "Not just websites.";
   const line2 = "Systems that *carry* a brand forward.";
 
-  // Stagger configurations
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.08,
+        staggerChildren: 0.07,
       }
     }
   };
 
   const wordVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 20 
+    hidden: {
+      opacity: 0,
+      y: 24
     },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: {
-        duration: 0.8,
-        ease: [0.22, 1, 0.36, 1] as [number, number, number, number] // match var(--ease)
+        duration: 0.9,
+        ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
       }
     }
   };
 
   const renderWords = (text: string) => {
     return text.split(' ').map((word, index) => {
-      // Check if word is surrounded by asterisks for italic accent styling
       const isItalic = word.startsWith('*') && word.endsWith('*');
       const cleanWord = isItalic ? word.replace(/\*/g, '') : word;
       return (
@@ -51,27 +49,31 @@ export default function Intro() {
   };
 
   return (
-    <section 
-      id="intro" 
-      className="w-full py-28 md:py-48 px-6 md:px-12 flex justify-center items-center bg-[#131313] border-t border-line"
+    <section
+      id="intro"
+      className="w-full py-36 md:py-56 px-6 md:px-16 flex justify-center items-center bg-[#131313] border-t border-line"
     >
       <div className="max-w-4xl w-full text-center">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-15%" }}
-          className="flex flex-col space-y-6"
+          viewport={{ once: true, margin: "-12%" }}
+          className="flex flex-col"
         >
-          <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-normal leading-tight tracking-tight">
-            <span className="block mb-2 md:mb-4">{renderWords(line1)}</span>
+          <h2 className="font-serif text-4xl md:text-6xl lg:text-[4.5rem] font-normal leading-[1.05] tracking-[-0.02em]">
+            <span className="block mb-3 md:mb-5">{renderWords(line1)}</span>
             <span className="block">{renderWords(line2)}</span>
           </h2>
-          
-          <SectionReveal delay={0.6} direction="up" duration={1.0}>
-            <p className="mt-8 text-xs md:text-sm font-sans uppercase tracking-[0.2em] text-fg-muted max-w-[60ch] mx-auto leading-relaxed">
-              Design should not just decorate. It must communicate, function, and endure.
-            </p>
+
+          <SectionReveal delay={0.55} direction="up" duration={1.0}>
+            <div className="mt-14 md:mt-20 flex flex-col items-center gap-6">
+              {/* Hairline separator */}
+              <div className="w-12 h-[1px] bg-line" />
+              <p className="text-[11px] md:text-xs font-sans uppercase tracking-[0.25em] text-fg-muted max-w-[52ch] mx-auto leading-[2]">
+                Design should not just decorate. It must communicate, function, and endure.
+              </p>
+            </div>
           </SectionReveal>
         </motion.div>
       </div>

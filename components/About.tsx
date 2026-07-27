@@ -2,80 +2,152 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import SectionReveal from './SectionReveal';
+
+const stats = [
+  { num: '4+', label: 'Years of Practice' },
+  { num: '50+', label: 'Projects Shipped' },
+  { num: '100%', label: 'Core Web Vitals' },
+];
+
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
 
 export default function About() {
   const imageContainerRef = useRef<HTMLDivElement>(null);
-  
-  // Track scroll on the image container for dynamic parallax translation
+
   const { scrollYProgress } = useScroll({
     target: imageContainerRef,
-    offset: ["start end", "end start"]
+    offset: ['start end', 'end start'],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [-45, 45]);
 
   return (
-    <section 
-      id="about" 
-      className="w-full py-28 md:py-48 px-6 md:px-12 bg-[#131313] border-t border-line"
+    <section
+      id="about"
+      className="w-full py-24 md:py-32 bg-[#131313] border-t border-line"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-        
-        {/* Visual Frame Left */}
-        <div 
-          ref={imageContainerRef}
-          className="relative w-full h-[400px] md:h-[500px] overflow-hidden rounded-[2px] border border-line flex items-center justify-center bg-gradient-to-tr from-[#1a1a1a] to-[#252525] group"
-        >
-          {/* Abstract background art inside the box, sliding with parallax */}
-          <motion.div 
-            style={{ y: imageY }}
-            className="absolute inset-0 w-full h-[120%] -top-[10%] flex flex-col items-center justify-center select-none pointer-events-none"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Main two-column grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+          {/* Left — Visual Frame */}
+          <motion.div
+            ref={imageContainerRef}
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-10%' }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full h-[420px] md:h-[540px] overflow-hidden rounded-[2px]
+                       border border-line bg-gradient-to-br from-[#1c1c1c] to-[#161616] group"
           >
-            {/* Elegant overlapping border outlines representing design frameworks */}
-            <div className="w-[50%] h-[60%] border border-accent/10 absolute rotate-[6deg] group-hover:rotate-[8deg] transition-transform duration-1000" />
-            <div className="w-[52%] h-[62%] border border-accent/5 absolute -rotate-[3deg] group-hover:-rotate-[5deg] transition-transform duration-1000" />
-            
-            {/* Ambient center radial light */}
-            <div className="w-48 h-48 rounded-full bg-accent/5 blur-3xl" />
-            
-            {/* Serif initials */}
-            <span className="font-serif text-[12vw] md:text-[8vw] font-light text-accent/15 tracking-tighter select-none">
-              W<span className="italic text-accent/5">X</span>
-            </span>
+            {/* Parallax artwork */}
+            <motion.div
+              style={{ y: imageY }}
+              className="absolute inset-0 w-full h-[120%] -top-[10%] flex flex-col items-center justify-center
+                         select-none pointer-events-none"
+            >
+              <div
+                className="w-[52%] h-[58%] border border-accent/10 absolute rotate-[7deg]
+                           group-hover:rotate-[9deg] transition-transform duration-[1.2s] ease-out"
+              />
+              <div
+                className="w-[54%] h-[60%] border border-accent/[0.04] absolute -rotate-[4deg]
+                           group-hover:-rotate-[6deg] transition-transform duration-[1.2s] ease-out"
+              />
+              <div className="w-56 h-56 rounded-full bg-accent/[0.035] blur-3xl absolute" />
+              <span className="font-serif text-[13vw] md:text-[8vw] font-light text-accent/[0.1] tracking-tighter select-none">
+                W<span className="italic text-accent/[0.04]">X</span>
+              </span>
+            </motion.div>
+
+            {/* Corner hairlines */}
+            <div className="absolute top-5 left-5 w-5 h-5 border-t border-l border-line/60" />
+            <div className="absolute top-5 right-5 w-5 h-5 border-t border-r border-line/60" />
+            <div className="absolute bottom-5 left-5 w-5 h-5 border-b border-l border-line/60" />
+            <div className="absolute bottom-5 right-5 w-5 h-5 border-b border-r border-line/60" />
+
+            {/* Bottom label */}
+            <div className="absolute bottom-0 left-0 right-0 px-6 py-4 border-t border-line/40
+                            flex items-center justify-between">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-fg-muted/50 font-sans">
+                WaveX Studio
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.2em] text-fg-muted/50 font-sans">
+                Est. 2021
+              </span>
+            </div>
           </motion.div>
 
-          {/* Hairline grid details in corners */}
-          <div className="absolute top-4 left-4 w-4 h-4 border-t border-l border-line" />
-          <div className="absolute top-4 right-4 w-4 h-4 border-t border-r border-line" />
-          <div className="absolute bottom-4 left-4 w-4 h-4 border-b border-l border-line" />
-          <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-line" />
-        </div>
+          {/* Right — Text Content */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-10%' }}
+            className="flex flex-col justify-center lg:pt-4"
+          >
+            <motion.p variants={itemVariants} className="eyebrow mb-7">
+              Formed By
+            </motion.p>
 
-        {/* Text Details Right */}
-        <div className="flex flex-col items-start justify-center">
-          <SectionReveal direction="up" delay={0.1}>
-            <p className="eyebrow mb-6">Formed By</p>
-          </SectionReveal>
+            <motion.h2
+              variants={itemVariants}
+              className="font-serif text-[1.75rem] md:text-[2.25rem] lg:text-[2.5rem] text-[#ededed]
+                         font-normal leading-snug tracking-tight mb-8"
+            >
+              "Websites are not static digital flyers. They are{' '}
+              <span className="italic font-light text-accent">living systems</span>{' '}
+              that carry a brand's weight and breath."
+            </motion.h2>
 
-          <SectionReveal direction="up" delay={0.2} duration={0.8}>
-            <h2 className="font-serif text-3xl md:text-4xl text-[#ededed] font-normal leading-snug tracking-tight mb-8">
-              "Websites are not static digital flyers. They are <span className="italic font-light text-accent">living systems</span> that carry a brand's weight and breath."
-            </h2>
-          </SectionReveal>
-
-          <SectionReveal direction="up" delay={0.3} duration={0.8}>
-            <div className="space-y-6 text-base text-fg-muted font-sans leading-relaxed max-w-[55ch]">
+            <motion.div
+              variants={itemVariants}
+              className="space-y-5 text-[0.9375rem] text-fg-muted leading-[1.85] max-w-[50ch] mb-10"
+            >
               <p>
-                Hi, I am <strong className="text-fg font-normal">WaveX</strong>. I operate as an independent freelance design and technical developer, bridging the gap between artistic direction and clean interactive systems.
+                Hi, I am <strong className="text-fg font-normal">WaveX</strong>. I operate as an
+                independent freelance design and technical developer, bridging the gap between artistic
+                direction and clean interactive systems.
               </p>
               <p>
-                Collaborating closely with studios and founders, my goal is to craft digital products that stand apart through deliberate whitespace, balanced typography, and smooth cinematic animations. No generic templates, no unnecessary fluff. Just fast, custom-tailored code that represents premium standards.
+                Collaborating closely with studios and founders, my goal is to craft digital products
+                that stand apart through deliberate whitespace, balanced typography, and smooth cinematic
+                animations. No generic templates. Just fast, custom-tailored code that represents
+                premium standards.
               </p>
-            </div>
-          </SectionReveal>
-        </div>
+            </motion.div>
 
+            {/* Stats row */}
+            <motion.div
+              variants={itemVariants}
+              className="grid grid-cols-3 gap-6 pt-8 border-t border-line"
+            >
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <span className="font-serif text-2xl md:text-3xl text-accent font-light tracking-tight">
+                    {stat.num}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-fg-muted/70 leading-[1.6]">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
